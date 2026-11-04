@@ -1,0 +1,29 @@
+# Project folders kept out of git. The leading slash anchors each pattern to the
+# repo root, so src/nids/data/ stays tracked.
+/data/
+/docs/
+
+# Trained models
+*.joblib
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code personal settings
+.claude/settings.local.json
