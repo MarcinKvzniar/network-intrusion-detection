@@ -1,0 +1,22 @@
+# main comparison and ablations: 5x2 CV on the deduplicated training set
+dataset: unsw
+holdout: false
+seed: 0
+ks: [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30]
+classifiers: [dt, rf, lr]
+selectors:
+  - all_features
+  - random
+  - f_test
+  - mutual_info
+  - fcq
+  - rf_importance
+  - mrmr
+  - mrmr_quotient
+  - mifs
+  - fmifs
+  - dcor_fcq
+  - dcor_relevance_only
+  - dcor_fcq_no_log
+  - dcor_fcq_label_strata
+  - fcq_log

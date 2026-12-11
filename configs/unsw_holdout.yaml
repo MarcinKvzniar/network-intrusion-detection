@@ -1,0 +1,18 @@
+# final check: train on the training set, test once on the official testing set
+dataset: unsw
+holdout: true
+seed: 0
+ks: [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30]
+classifiers: [dt, rf, lr]
+selectors:
+  - all_features
+  - random
+  - f_test
+  - mutual_info
+  - fcq
+  - rf_importance
+  - mrmr
+  - mrmr_quotient
+  - mifs
+  - fmifs
+  - dcor_fcq

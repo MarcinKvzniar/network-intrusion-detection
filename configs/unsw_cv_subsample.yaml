@@ -1,0 +1,13 @@
+# subsample size of dCor-FCQ, on the same splits as unsw_cv
+dataset: unsw
+holdout: false
+seed: 0
+ks: [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30]
+classifiers: [dt, rf, lr]
+selectors:
+  - dcor_fcq_1000
+  - dcor_fcq_2500
+  - dcor_fcq_5000
+  - dcor_fcq
+  - dcor_fcq_20000
+  - dcor_fcq_all_rows
