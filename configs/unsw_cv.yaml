@@ -18,5 +18,4 @@ selectors:
   - dcor_fcq
   - dcor_relevance_only
   - dcor_fcq_no_log
-  - dcor_fcq_label_strata
   - fcq_log

@@ -85,7 +85,7 @@ def test_dcor_fcq_does_not_transform_categorical_columns(monkeypatch):
     seen = []
     monkeypatch.setattr(module, "dcor_1d", lambda u, v: seen.append(u.copy()) or 0.0)
     X = np.array([[1e6, 0.25], [0.0, 0.75], [3.0, 0.5]])
-    dcor_fcq(X, np.array([0, 1, 1]), 1, categorical=[1], subsample_size=None)
+    dcor_fcq(X, np.array([0, 1, 1]), 1, categorical=[1])
     np.testing.assert_allclose(seen[0], signed_log(X)[:, 0])
     np.testing.assert_array_equal(seen[1], X[:, 1])
 

@@ -1,6 +1,6 @@
 dataset: unsw
-holdout: true
+holdout: false
 seed: 0
 ks: [5, 10]
 classifiers: [dt]
-selectors: [all_features, f_test, fcq, dcor_fcq]
+selectors: [all_features, f_test, fcq, dcor_fcq_1000]

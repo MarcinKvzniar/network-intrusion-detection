@@ -3,8 +3,6 @@ import dcor
 from ..data.preprocess import signed_log
 from .base import greedy, quotient, rank, stratified_subsample
 
-SUBSAMPLE_SIZE = 10_000
-
 
 def dcor_1d(u, v):
     "Distance correlation of two float vectors, by the O(n log n) algorithm"
@@ -19,13 +17,12 @@ def dcor_fcq(
     groups=None,
     seed=0,
     categorical=(),
-    subsample_size=SUBSAMPLE_SIZE,
+    subsample_size=None,
     transform=True,
     redundancy=True,
-    by_category=True,
 ):
     "Proposed method: FCQ with distance correlation as relevance and redundancy"
-    strata = groups if by_category and groups is not None else y
+    strata = y if groups is None else groups
     rows = stratified_subsample(strata, subsample_size, seed)
     X = X[rows].astype(float)
     if transform:

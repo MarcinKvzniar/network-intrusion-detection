@@ -24,14 +24,13 @@ SELECTORS = {
     # ablations of the proposed method
     "dcor_relevance_only": partial(dcor_fcq, redundancy=False),
     "dcor_fcq_no_log": partial(dcor_fcq, transform=False),
-    "dcor_fcq_label_strata": partial(dcor_fcq, by_category=False),
     "fcq_log": partial(fcq, transform=True),
-    # subsample sizes of the proposed method (dcor_fcq uses 10 000)
+    # subsample sizes of the proposed method (dcor_fcq uses all rows)
     "dcor_fcq_1000": partial(dcor_fcq, subsample_size=1_000),
     "dcor_fcq_2500": partial(dcor_fcq, subsample_size=2_500),
     "dcor_fcq_5000": partial(dcor_fcq, subsample_size=5_000),
+    "dcor_fcq_10000": partial(dcor_fcq, subsample_size=10_000),
     "dcor_fcq_20000": partial(dcor_fcq, subsample_size=20_000),
-    "dcor_fcq_all_rows": partial(dcor_fcq, subsample_size=None),
 }
 
 __all__ = ["SELECTORS"]
