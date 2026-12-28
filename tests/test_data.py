@@ -4,6 +4,7 @@ import pytest
 
 from nids.data import load_unsw
 from nids.data.preprocess import encode, signed_log
+from nids.data.report import unsw_report
 from nids.data.unsw import FILES, RAW
 
 COLUMNS = ["id", "dur", "proto", "service", "state", "sbytes", "attack_cat", "label"]
@@ -39,6 +40,17 @@ def test_loader_drops_non_inputs_and_repeated_training_rows(raw_dir):
 def test_loader_keeps_the_testing_set_whole(raw_dir):
     "Repeated rows are kept in the testing set"
     assert len(load_unsw("test", raw_dir=raw_dir)) == len(ROWS)
+
+
+def test_report_counts_duplicates_conflicts_and_overlap(raw_dir):
+    "Counts for the tiny files, where the training and testing files are identical"
+    report = unsw_report(raw_dir=raw_dir)
+    assert report["train"]["rows"] == 5 and report["train_without_duplicates"]["rows"] == 4
+    assert report["train_without_duplicates"]["attack_share"] == 0.5
+    assert report["train_rows_with_same_features_and_other_label"] == 2
+    assert report["test_duplicate_rows"] == 1
+    assert report["test_rows_present_in_train"] == 5
+    assert report["constant_features_train"] == []
 
 
 def test_encode_gives_one_numeric_column_per_attribute(raw_dir):

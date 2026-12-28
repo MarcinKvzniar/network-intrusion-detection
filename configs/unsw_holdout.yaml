@@ -1,8 +1,10 @@
 # final check: train on the training set, test once on the official testing set
+# each selector and classifier uses the smallest k whose mean F1 in ks_from is within tolerance
 dataset: unsw
 holdout: true
-seed: 0
-ks: [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30]
+seeds: [0, 1, 2, 3, 4]
+ks_from: unsw_cv
+tolerance: 0.01
 classifiers: [dt, rf, lr]
 selectors:
   - all_features

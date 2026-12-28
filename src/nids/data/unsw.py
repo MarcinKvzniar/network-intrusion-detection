@@ -10,9 +10,14 @@ CATEGORICAL = ("proto", "service", "state")
 NOT_INPUTS = ["id", "attack_cat", "label"]
 
 
+def read_unsw(split, raw_dir=RAW):
+    "Official UNSW-NB15 split as published, with every column and row"
+    return pd.read_csv(Path(raw_dir) / FILES[split], encoding="utf-8-sig")
+
+
 def load_unsw(split, raw_dir=RAW):
     "Official UNSW-NB15 split. Repeated rows are dropped from the training set only."
-    df = pd.read_csv(Path(raw_dir) / FILES[split], encoding="utf-8-sig")
+    df = read_unsw(split, raw_dir)
     inputs = df.columns.drop(NOT_INPUTS)
     
     if split == "train":
