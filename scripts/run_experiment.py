@@ -7,9 +7,9 @@ from pathlib import Path
 for variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[variable] = "1"
 
-import yaml
+import yaml  # noqa: E402
 
-from nids.evaluation.experiment import run
+from nids.evaluation.experiment import run  # noqa: E402
 
 
 def main():
